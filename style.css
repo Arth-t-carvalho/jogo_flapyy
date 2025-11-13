@@ -1,0 +1,347 @@
+:root {
+    --accent-color: #BB86FC;
+    --text-color: #f0f0f0;
+    --bg-color: #121212;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- ESTILOS DO MENU (ORIGINALMENTE PEDIDO) --- */
+.main-header {
+    background-color: #0d0d0d;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 0 20px;
+}
+
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-logo {
+    color: var(--accent-color);
+    font-size: 1.5em;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 15px 0;
+    position: absolute;
+    left: 5px;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    /* CORREÇÃO: Usando margin-left: auto para empurrar para a direita */
+    margin-left: auto; 
+    padding: 0;
+}
+
+.nav-list li a {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 15px 20px;
+    display: block;
+    transition: background-color 0.5s;
+}
+
+.nav-list li a:hover {
+    background-color: #2c2c2c;
+    color: var(--accent-color);
+    border-radius: 10px;
+}
+
+/* --- ESTILOS GERAIS DE SEÇÃO --- */
+.section-title {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 30px;
+    font-size: 2em;
+    padding-top: 20px;
+}
+
+/* --- ESTILOS DO RANKING (Responsivos) --- */
+.ranking-section {
+    padding: 40px 20px;
+    background-color: var(--bg-color);
+}
+
+.ranking-list {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    /* Mobile First: Empilhamento vertical por padrão */
+    flex-direction: column; 
+    align-items: center; 
+    gap: 20px; 
+}
+
+.ranking-item {
+    background-color: #1e1e1e;
+    border-radius: 10px;
+    padding: 15px; 
+    width: 90%; 
+    max-width: 300px; 
+    text-align: center;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.6);
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.ranking-item:hover {
+    transform: translateY(-10px); /* Animação mais suave para mobile */
+    box-shadow: 0 8px 15px rgba(187, 134, 252, 0.5);
+}
+
+/* 🏆 ESTILOS DA IMAGEM NO RANKING 🏆 */
+.ranking-image-box {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 3px solid gold;
+    box-shadow: 0 0 10px rgba(187, 134, 252, 0.3);
+}
+
+.ranking-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.ranking-item:hover .ranking-image {
+    transform: scale(1.05);
+}
+
+/* Contêiner para as informações abaixo da imagem */
+.item-info {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.ranking-item .rank {
+    font-size: 4em;
+    font-weight: bold;
+    color: gold;
+    line-height: 1;
+    margin-bottom: 0px;
+    display: block;
+
+}
+
+.ranking-item .image-name {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.ranking-item .votes {
+    font-size: 1em;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+/* Cores especiais para o Top 3 */
+.ranking-item.rank-1 .rank {
+    color: gold;
+}
+
+.ranking-item.rank-1 .ranking-image-box {
+    border-color: gold;
+}
+
+.ranking-item.rank-2 .rank {
+    color: rgb(216, 216, 216);
+}
+
+.ranking-item.rank-2 .ranking-image-box {
+    border-color: rgb(216, 216, 216);
+}
+
+.ranking-item.rank-3 .rank {
+    color: #da8632;
+}
+
+.ranking-item.rank-3 .ranking-image-box {
+    border-color: #da8632;
+}
+
+/* REMOÇÃO DO FORMULÁRIO DE VOTO */
+.vote-title,
+.vote-form,
+.vote-message {
+    display: none;
+}
+
+/* --- ESTILOS DA GALERIA (Responsivos) --- */
+.gallery-section {
+    padding: 40px 20px;
+    background-color: #1e1e1e;
+}
+
+.gallery-container {
+    display: grid;
+    /* Mobile First: Mínimo 150px por coluna */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+    gap: 10px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 10px;
+}
+
+.gallery-item {
+    background-color: #0d0d0d;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.5s, box-shadow 0.5s;
+    line-height: 0;
+}
+
+.gallery-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 15px rgba(187, 134, 252, 0.5);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 150px; /* Altura menor para mobile */
+    object-fit: cover;
+    display: block;
+}
+
+/* --- Estilos para o Modal (Lightbox) --- */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 2000; 
+    padding-top: 50px; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.9); 
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px); 
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 900px;
+    height: auto; 
+    max-height: 90vh; /* Responsivo: Limita a altura na tela */
+    transition: all 0.5s ease-in-out;
+    border-radius: 8px;
+    box-shadow: 0 0 20px var(--accent-color);
+}
+
+.caption-text {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: #ccc;
+    padding: 10px 0;
+    height: 150px;
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--accent-color);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-content {
+    animation-name: zoom;
+    animation-duration: 0.6s;
+}
+
+@keyframes zoom {
+    from {transform:scale(0)} 
+    to {transform:scale(1)}
+}
+
+/* --- MEDIA QUERIES PARA RESPONSIVIDADE --- */
+
+/* Ajuste para telas muito pequenas */
+@media only screen and (max-width: 700px){
+  .modal-content {
+    width: 100%; /* Ocupa 100% da largura em telas pequenas */
+  }
+}
+
+/* Mínimo de 600px (Tablets) */
+@media (min-width: 600px) {
+    /* Ranking volta a ser lado a lado */
+    .ranking-list {
+        flex-direction: row;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .ranking-item {
+        width: 300px; 
+    }
+}
+
+
+/* Mínimo de 1024px (Desktops) */
+@media (min-width: 1024px) {
+    /* Ranking volta ao espaçamento maior */
+    .ranking-list {
+        gap: 30px;
+    }
+
+    .ranking-item {
+        width: 280px; 
+    }
+
+    .ranking-item:hover {
+        transform: translateY(-35px); 
+    }
+    
+    /* Galeria volta à largura maior de imagem */
+    .gallery-container {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .gallery-item img {
+        height: 200px;
+    }
+}
